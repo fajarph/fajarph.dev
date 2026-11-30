@@ -12,9 +12,252 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Mona+Sans:wdth,wght@75..125,400..800&display=swap"
     />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #07090e;
+      }
+
+      html.is-booting,
+      html.is-booting body {
+        overflow: hidden;
+      }
+
+      /* Hold the hero entrance until the loader fades, so the reveal is animated. */
+      html.is-booting .ld.is-anim .bar,
+      html.is-booting .ld.is-anim .lead > *,
+      html.is-booting .ld.is-anim .hero-profile {
+        animation-play-state: paused;
+      }
+
+      .boot {
+        --boot-ink: #07090e;
+        --boot-line: rgba(148, 163, 184, 0.16);
+        --boot-dim: rgba(241, 245, 249, 0.48);
+        --boot-volt: #60a5fa;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(80% 55% at 50% 118%, rgba(37, 99, 235, 0.32) 0%, rgba(7, 9, 14, 0) 70%),
+          #07090e;
+        color: #f1f5f9;
+        font-family: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 600ms;
+      }
+
+      .boot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.14;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.55) 0 1px, rgba(96, 165, 250, 0) 1.6px)
+          0 0 / 22px 22px;
+        -webkit-mask: radial-gradient(closest-side, #000 24%, transparent 78%);
+        mask: radial-gradient(closest-side, #000 24%, transparent 78%);
+      }
+
+      .boot-inner {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        padding: 24px;
+        text-align: center;
+        transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .boot-mark {
+        width: 46px;
+        height: 46px;
+        color: rgba(241, 245, 249, 0.9);
+        animation: boot-spin 2.4s linear infinite;
+      }
+
+      .boot-mark svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .boot-brand {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 700;
+        font-stretch: 125%;
+        letter-spacing: -0.01em;
+      }
+
+      .boot-track {
+        position: relative;
+        width: 220px;
+        max-width: 60vw;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--boot-line);
+      }
+
+      .boot-bar {
+        position: absolute;
+        inset: 0;
+        display: block;
+        background: linear-gradient(90deg, #2563eb, #60a5fa);
+        transform: scaleX(0);
+        transform-origin: left center;
+        animation: boot-fill 1.2s cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+      }
+
+      .boot-status {
+        margin: 0;
+        color: var(--boot-dim);
+        font-family: "Azeret Mono", ui-monospace, Menlo, Consolas, monospace;
+        font-size: 10px;
+        line-height: 1.4;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .boot-status i {
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--boot-volt);
+        vertical-align: 1px;
+        animation: boot-blink 1.4s ease-in-out infinite;
+      }
+
+      .boot.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .boot.is-done .boot-inner {
+        transform: translateY(-6px);
+      }
+
+      @keyframes boot-fill {
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes boot-blink {
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-mark,
+        .boot-bar,
+        .boot-status i {
+          animation: none;
+        }
+
+        .boot-bar {
+          transform: scaleX(1);
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div class="boot" id="boot" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="boot-inner">
+        <div class="boot-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-dasharray="0 4.712"
+            />
+            <circle cx="12" cy="12" r="2.8" fill="#3B82F6" />
+          </svg>
+        </div>
+        <p class="boot-brand">fajarph</p>
+        <div class="boot-track" aria-hidden="true">
+          <span class="boot-bar"></span>
+        </div>
+        <p class="boot-status"><i aria-hidden="true"></i>Loading portfolio</p>
+      </div>
+    </div>
+
+    <div id="root" aria-hidden="true"></div>
+
+    <script>
+      (function () {
+        var boot = document.getElementById('boot');
+        if (!boot) return;
+
+        var root = document.documentElement;
+        var app = document.getElementById('root');
+        var started = performance.now();
+        var scrollbar = window.innerWidth - root.clientWidth;
+        if (scrollbar > 0) root.style.paddingRight = scrollbar + 'px';
+        root.classList.add('is-booting');
+
+        var finished = false;
+
+        function finish() {
+          if (finished || !boot.parentNode) return;
+          finished = true;
+
+          var remaining = Math.max(0, 800 - (performance.now() - started));
+          window.setTimeout(function () {
+            boot.classList.add('is-done');
+            root.classList.remove('is-booting');
+            root.style.paddingRight = '';
+            if (app) app.removeAttribute('aria-hidden');
+
+            window.setTimeout(function () {
+              if (boot.parentNode) boot.parentNode.removeChild(boot);
+            }, 700);
+          }, remaining);
+        }
+
+        var loaded = new Promise(function (resolve) {
+          if (document.readyState === 'complete') resolve();
+          else window.addEventListener('load', resolve, { once: true });
+        });
+
+        var fonts =
+          document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+
+        Promise.race([
+          Promise.all([loaded, fonts]),
+          new Promise(function (resolve) {
+            window.setTimeout(resolve, 6000);
+          }),
+        ]).then(finish);
+
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) finish();
+        });
+      })();
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

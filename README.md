@@ -141,6 +141,20 @@ python scripts/generate-project-previews.py
 Project copy, stack, and repo links live in `PROJECTS` (orbit cards) and
 `MORE_PROJECTS` (gallery) inside `src/data/portfolioData.js`.
 
+## Loading screen
+
+`index.html` contains a static boot screen (logo mark, wordmark, progress line,
+and a mono status label) so it paints immediately — before the React bundle and
+before the fonts are ready. It stays for at least 800 ms, waits for
+`window.load` plus `document.fonts.ready` (with a 6 s safety cap), then fades
+out over 600 ms.
+
+While `html.is-booting` is set, the page is scroll-locked and the hero entrance
+animation is paused, so the reveal plays as the overlay disappears. The loader
+is removed from the DOM afterwards and respects `prefers-reduced-motion`. It
+runs on every full page load, including refresh; internal anchor navigation does
+not trigger it.
+
 ## UI Notes
 
 - Colors, type, radii, and motion are defined in `src/styles/tokens.css` and the
