@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { PROFILE } from '../../data/portfolioData.js';
-import { useUtcClock } from '../../hooks/useUtcClock.js';
+import { useLocalClock } from '../../hooks/useLocalClock.js';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '../ui/SocialLinks.jsx';
 
 export function Footer({ footRef }) {
-  const utcClock = useUtcClock();
+  const localClock = useLocalClock();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -45,16 +46,21 @@ export function Footer({ footRef }) {
 
       <div className="legal mono">
         <span>
-          © {PROFILE.year} {PROFILE.fullName} · <time>{utcClock}</time>
+          © {PROFILE.year} {PROFILE.fullName} · <span className="mono">{localClock}</span>
         </span>
         <nav aria-label="Contact links">
           <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
+            <GitHubIcon />
             GitHub
           </a>
           <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            <LinkedInIcon />
             LinkedIn
           </a>
-          <a href={`mailto:${PROFILE.email}`}>Email</a>
+          <a href={`mailto:${PROFILE.email}`}>
+            <MailIcon />
+            Email
+          </a>
           <a href={PROFILE.phoneHref}>{PROFILE.phoneDisplay}</a>
         </nav>
       </div>

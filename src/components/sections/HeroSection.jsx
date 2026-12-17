@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROFILE } from '../../data/portfolioData.js';
+import { SocialLinks } from '../ui/SocialLinks.jsx';
 
 function PortraitMedia() {
   const [ready, setReady] = useState(false);
@@ -56,18 +57,13 @@ export function HeroSection({ heroOrbRef, fieldOutRef, heldOutRef }) {
               />
             </svg>
           </a>
-          <p className="meter mono">
-            <span className="meter-gl" aria-hidden="true">
-              Field <b ref={fieldOutRef}>0.12 T</b>
-            </span>
-            <span className="meter-gl" aria-hidden="true">
-              Held <b ref={heldOutRef}>0 pts</b>
-            </span>
-            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          </p>
+          {/* <span className="meter-gl" aria-hidden="true">
+            Field <b ref={fieldOutRef}>0.12 T</b>
+          </span>
+          <span className="meter-gl" aria-hidden="true">
+            Held <b ref={heldOutRef}>0 pts</b>
+          </span> */}
+          <SocialLinks />
         </div>
 
         <div className="hero-profile">

@@ -40,19 +40,21 @@ fajarph-portfolio/
     ├── hooks/
     │   ├── useParticleEngine.js
     │   ├── useGitHubActivity.js
-    │   └── useUtcClock.js
+    │   └── useLocalClock.js    # WIB clock for Navbar & Footer
     └── components/
         ├── canvas/             # ParticleStage
         ├── layout/             # Navbar, Footer
-        └── sections/
-            ├── HeroSection.jsx      # copy + portrait + Download CV
-            ├── StatementSection.jsx
-            ├── ExperienceOrbit.jsx  # clickable project cards
-            ├── ProjectModal.jsx     # project detail popup
-            ├── MoreBuilds.jsx       # screenshot gallery
-            ├── StackConsole.jsx
-            ├── GitHubHeatmap.jsx
-            └── EducationGrid.jsx
+        ├── sections/
+        │   ├── HeroSection.jsx      # copy + portrait + Download CV
+        │   ├── StatementSection.jsx
+        │   ├── ExperienceOrbit.jsx  # clickable project cards
+        │   ├── ProjectModal.jsx     # project detail popup
+        │   ├── MoreBuilds.jsx       # screenshot gallery
+        │   ├── StackConsole.jsx
+        │   ├── GitHubHeatmap.jsx
+        │   └── EducationGrid.jsx
+        └── ui/
+            └── SocialLinks.jsx      # inline GitHub / Email / LinkedIn icons
 ```
 
 ## Quick Start
@@ -163,3 +165,12 @@ not trigger it.
 - The Experience section is a sticky/scroll-driven orbit; its cards are measured
   by `useParticleEngine.js`, so large layout changes there should be re-checked
   on phone and desktop.
+- The Navbar status line and the Footer legal line show the time in **WIB**
+  (Asia/Jakarta, UTC+7), not UTC and not the visitor's timezone. It comes from
+  `src/hooks/useLocalClock.js`, which formats with `Intl.DateTimeFormat` and an
+  explicit `timeZone: 'Asia/Jakarta'`, then ticks every second.
+- Contact links are not hardcoded in the components. They come from `PROFILE` in
+  `src/data/portfolioData.js` (`githubUrl`, `linkedinUrl`, `email`).
+  `src/components/ui/SocialLinks.jsx` renders them as inline SVG icons — GitHub,
+  Email (`mailto:`) and LinkedIn — with no icon dependency. The hero uses the
+  icon row; the footer uses the same icons with text labels.

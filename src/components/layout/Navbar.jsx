@@ -1,9 +1,17 @@
 import React from 'react';
 import { PROFILE } from '../../data/portfolioData.js';
-import { useUtcClock } from '../../hooks/useUtcClock.js';
+import { useLocalClock } from '../../hooks/useLocalClock.js';
+
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+const toWibDateTime = (clock) => {
+  const date = new Date(Date.now() + WIB_OFFSET_MS).toISOString().slice(0, 10);
+  return `${date}T${clock.slice(0, 8)}+07:00`;
+};
 
 export function Navbar() {
-  const utcClock = useUtcClock();
+  const localClock = useLocalClock();
+  const localDateTime = toWibDateTime(localClock);
 
   return (
     <header className="bar">
@@ -26,7 +34,7 @@ export function Navbar() {
 
       <p className="status mono">
         <i />
-        {PROFILE.availability} · <time>{utcClock}</time>
+        {PROFILE.availability} · <time dateTime={localDateTime}>{localClock}</time>
       </p>
 
       <a className="pill" href="#contact">
