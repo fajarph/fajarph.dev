@@ -21,7 +21,6 @@ export function GitHubHeatmap() {
     selectYear,
     weeks,
     total,
-    repos,
     source,
     generatedAt,
   } = useGitHubActivity(PROFILE.githubHandle);
@@ -150,27 +149,6 @@ export function GitHubHeatmap() {
           <i style={{ background: '#60A5FA' }} />
           More
         </span>
-      </div>
-
-      <div className="repo-grid">
-        {repos.map((repo) => (
-          <a
-            key={repo.name}
-            className="repo-card"
-            href={repo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div>
-              <strong>{repo.name}</strong>
-              <p>{repo.description}</p>
-            </div>
-            <span className="repo-tags mono">
-              <span>{repo.language}</span>
-              <span>{repo.badge}</span>
-            </span>
-          </a>
-        ))}
       </div>
     </div>
   );

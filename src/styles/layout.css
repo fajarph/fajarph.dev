@@ -878,54 +878,6 @@
   border-radius: 2px;
 }
 
-.ld .repo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.ld .repo-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(7, 9, 14, 0.65);
-  transition: border-color 200ms var(--ease), transform 200ms var(--ease);
-}
-
-.ld .repo-card:hover {
-  border-color: rgba(96, 165, 250, 0.55);
-  transform: translateY(-2px);
-}
-
-.ld .repo-card strong {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.ld .repo-card p {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--dim);
-}
-
-.ld .repo-tags {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  color: var(--volt-hi);
-  font-size: 10px;
-}
-
 /* 5. Education & Credentials */
 .ld .num {
   padding: 12vh var(--pad);
@@ -1127,6 +1079,23 @@
 
 .ld .step {
   cursor: pointer;
+}
+
+/* Experience card preview */
+.ld .step-media {
+  display: block;
+  margin: -22px -24px 16px;
+  border-radius: 18px 18px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ld .step-media .shot-media {
+  border-radius: 0;
+}
+
+.ld .step:hover .step-media img {
+  transform: scale(1.02);
 }
 
 .ld .step-top {
@@ -1699,10 +1668,6 @@
   .ld .tag span {
     display: none;
   }
-
-  .ld .repo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 899px) {
@@ -1845,10 +1810,6 @@
 
   .ld .gh-block {
     padding: 18px;
-  }
-
-  .ld .repo-grid {
-    grid-template-columns: 1fr;
   }
 
   .ld .num-grid {

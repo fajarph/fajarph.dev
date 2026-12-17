@@ -1,5 +1,6 @@
 import React from 'react';
 import { PROJECTS } from '../../data/portfolioData.js';
+import { ProjectShot } from './ProjectShot.jsx';
 
 export function ExperienceOrbit({ howRef, howPinRef, howHeadRef, stepRefs, onSelectProject }) {
   const openProject = (project) => {
@@ -36,6 +37,10 @@ export function ExperienceOrbit({ howRef, howPinRef, howHeadRef, stepRefs, onSel
                 }
               }}
             >
+              <div className="step-media">
+                <ProjectShot project={project} />
+              </div>
+
               <div className="step-top mono">
                 <span className="n">
                   {project.index} · {project.category}

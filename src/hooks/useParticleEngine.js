@@ -746,6 +746,13 @@ export function useParticleEngine({
                 cyCard = sc.cy + ry * Math.sin(a);
                 scCard = 0.66 + 0.34 * d;
                 opCard = 0.14 + 0.86 * d * d;
+
+                // Keep the card inside the pinned viewport even when a preview
+                // image makes it taller than the space above/below the fold.
+                const halfCard = (card.offsetHeight * scCard) / 2;
+                const minCy = halfCard + 12;
+                const maxCy = vh - halfCard - 12;
+                cyCard = Math.min(Math.max(cyCard, minCy), Math.max(minCy, maxCy));
               }
 
               const txCard = cxCard - pinRect.left - card.offsetWidth / 2;
