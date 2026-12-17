@@ -1,7 +1,7 @@
 {
   "login": "fajarph",
   "source": "github-graphql",
-  "generatedAt": "2026-11-30T19:03:30.233Z",
+  "generatedAt": "2026-12-17T06:16:48.094Z",
   "defaultYear": "2026",
   "years": {
     "2022": {
@@ -7777,7 +7777,7 @@
       ]
     },
     "2026": {
-      "total": 142,
+      "total": 153,
       "weeks": [
         [
           null,
@@ -9552,7 +9552,7 @@
           },
           {
             "date": "2026-12-01",
-            "count": 2,
+            "count": 3,
             "level": 1
           },
           {
@@ -9572,8 +9572,8 @@
           },
           {
             "date": "2026-12-05",
-            "count": 0,
-            "level": 0
+            "count": 3,
+            "level": 1
           }
         ],
         [
@@ -9589,8 +9589,8 @@
           },
           {
             "date": "2026-12-08",
-            "count": 0,
-            "level": 0
+            "count": 6,
+            "level": 2
           },
           {
             "date": "2026-12-09",
@@ -9636,8 +9636,8 @@
           },
           {
             "date": "2026-12-17",
-            "count": 0,
-            "level": 0
+            "count": 1,
+            "level": 1
           },
           {
             "date": "2026-12-18",
@@ -9728,6 +9728,27 @@
       "url": "https://github.com/fajarph/fajarph.dev"
     },
     {
+      "name": "chatbot-apps",
+      "description": "Repository on github.com/fajarph.",
+      "language": "Kotlin",
+      "badge": "★ 0",
+      "url": "https://github.com/fajarph/chatbot-apps"
+    },
+    {
+      "name": "adhkhrydha",
+      "description": "Repository on github.com/fajarph.",
+      "language": "JavaScript",
+      "badge": "★ 0",
+      "url": "https://github.com/fajarph/adhkhrydha"
+    },
+    {
+      "name": "camlibrary",
+      "description": "Repository on github.com/fajarph.",
+      "language": "JavaScript",
+      "badge": "★ 0",
+      "url": "https://github.com/fajarph/camlibrary"
+    },
+    {
       "name": "notehub-uts",
       "description": "Repository on github.com/fajarph.",
       "language": "EJS",
@@ -9740,27 +9761,6 @@
       "language": "Python",
       "badge": "★ 0",
       "url": "https://github.com/fajarph/agent-finder"
-    },
-    {
-      "name": "campus-ai",
-      "description": "Repository on github.com/fajarph.",
-      "language": "JavaScript",
-      "badge": "★ 0",
-      "url": "https://github.com/fajarph/campus-ai"
-    },
-    {
-      "name": "bowar-app-mobile",
-      "description": "Repository on github.com/fajarph.",
-      "language": "TypeScript",
-      "badge": "★ 0",
-      "url": "https://github.com/fajarph/bowar-app-mobile"
-    },
-    {
-      "name": "frontend-bowar",
-      "description": "Repository on github.com/fajarph.",
-      "language": "TypeScript",
-      "badge": "★ 0",
-      "url": "https://github.com/fajarph/frontend-bowar"
     }
   ]
 }
